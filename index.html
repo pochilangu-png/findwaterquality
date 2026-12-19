@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore water-quality information, testing guidance and water treatment resources from around the world.">
+  <title>Find Water Quality | Global Water Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Find Water Quality home">
+      <span class="brand-mark">F<span>W</span></span>
+      <span class="brand-name">find<span>water</span>quality<small>GLOBAL WATER INTELLIGENCE</small></span>
+    </a>
+    <nav class="nav">
+      <a class="active" href="#overview">Overview</a>
+      <a href="#explore">Explore map</a>
+      <a href="#learn">Learn</a>
+      <a href="#products">Products</a>
+    </nav>
+    <a class="header-cta" href="#explore">Explore data <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> WATER KNOWLEDGE, CONNECTED</div>
+        <h1>Understand your water.<br><em>Protect your future.</em></h1>
+        <p>Explore water-quality information, learn what the measurements mean, and discover practical ways to make informed water decisions.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#explore">Explore the map <span>→</span></a>
+          <a class="btn btn-quiet" href="#learn">Learn about water quality</a>
+        </div>
+        <div class="hero-note"><span class="note-icon">i</span> Data availability varies by location. Always confirm drinking-water safety with your local water authority or an accredited laboratory.</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="water-globe"><div class="globe-shine"></div><div class="globe-continent c-one"></div><div class="globe-continent c-two"></div><div class="globe-continent c-three"></div><div class="globe-line"></div></div>
+        <div class="float-card card-top"><span class="float-icon">⌁</span><div><b>Water insights</b><small>Explore key indicators</small></div></div>
+        <div class="float-card card-bottom"><span class="float-icon">◎</span><div><b>Global perspective</b><small>Local context matters</small></div></div>
+      </div>
+    </section>
+
+    <section class="metrics section-wrap" aria-label="Platform data summary">
+      <div class="metric"><span class="metric-icon">◉</span><div><strong id="countryCount">—</strong><small>Countries listed</small></div></div>
+      <div class="metric"><span class="metric-icon">⌖</span><div><strong id="sourceCount">—</strong><small>Water sources recorded</small></div></div>
+      <div class="metric"><span class="metric-icon">▤</span><div><strong id="resultCount">—</strong><small>Verified measurements</small></div></div>
+      <div class="metric metric-status"><span class="status-dot" id="connectionDot"></span><div><strong id="connectionStatus">Connecting</strong><small>Live database status</small></div></div>
+    </section>
+
+    <section class="section-wrap explore-section" id="explore">
+      <div class="section-heading">
+        <div><div class="eyebrow">EXPLORE THE DATA</div><h2>Water quality, <em>in context.</em></h2><p>Browse recorded water sources and available verified measurements.</p></div>
+        <div class="map-legend"><span><i class="legend-dot"></i> Recorded source</span><span><i class="legend-dot legend-verified"></i> Verified result available</span></div>
+      </div>
+      <div class="map-layout">
+        <div class="map-card"><div id="map" role="application" aria-label="Map showing recorded water sources"></div><div class="map-caption"><span>WORLD WATER SOURCES</span><span>Map markers appear when source coordinates are available</span></div></div>
+        <aside class="side-panel">
+          <div class="panel-title"><div><span class="eyebrow">FIND A LOCATION</span><h3>Search countries</h3></div><span class="search-symbol">⌕</span></div>
+          <label class="search-box"><span>⌕</span><input id="countrySearch" type="search" placeholder="Search a country..." autocomplete="off"></label>
+          <div id="countryList" class="country-list"><div class="empty-state">Country information will appear here when records are added.</div></div>
+          <div class="panel-foot">Information shown depends on available source data and verification status.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="learn-section" id="learn">
+      <div class="section-wrap">
+        <div class="section-heading"><div><div class="eyebrow">WATER QUALITY 101</div><h2>Know what you're <em>measuring.</em></h2><p>Different indicators tell us different things about water. No single reading proves water is safe to drink.</p></div></div>
+        <div class="topic-grid">
+          <article class="topic-card"><div class="topic-symbol">pH</div><h3>pH level</h3><p>Indicates how acidic or alkaline water is. It does not identify all contaminants.</p><a href="https://www.epa.gov/sdwa" target="_blank" rel="noopener">Explore guidance ↗</a></article>
+          <article class="topic-card"><div class="topic-symbol">TDS</div><h3>Total dissolved solids</h3><p>Estimates dissolved substances such as salts and minerals. It is not a complete safety test.</p><a href="https://www.who.int/teams/environment-climate-change-and-health/water-sanitation-and-health" target="_blank" rel="noopener">Explore guidance ↗</a></article>
+          <article class="topic-card"><div class="topic-symbol">NTU</div><h3>Turbidity</h3><p>Measures cloudiness caused by suspended particles. Clear-looking water can still contain pathogens.</p><a href="https://www.who.int/teams/environment-climate-change-and-health/water-sanitation-and-health" target="_blank" rel="noopener">Explore guidance ↗</a></article>
+          <article class="topic-card"><div class="topic-symbol">✓</div><h3>Microbiological tests</h3><p>Specific laboratory tests can detect indicators of faecal contamination and potential health risks.</p><a href="https://www.who.int/teams/environment-climate-change-and-health/water-sanitation-and-health" target="_blank" rel="noopener">Explore guidance ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap product-section" id="products">
+      <div class="section-heading"><div><div class="eyebrow">MAKE INFORMED CHOICES</div><h2>Tools for better <em>water decisions.</em></h2><p>Learn about testing and treatment equipment before choosing what is right for your situation.</p></div></div>
+      <div class="product-grid">
+        <article class="product-card"><div class="product-art art-test">滴</div><div class="product-content"><span class="tag">WATER TESTING</span><h3>Home water-testing kits</h3><p>Understand what common test kits can measure—and what they cannot.</p><a href="#learn">Read the guide →</a></div></article>
+        <article class="product-card"><div class="product-art art-filter">◉</div><div class="product-content"><span class="tag">FILTRATION</span><h3>Household water filters</h3><p>Compare filtration technologies against the contaminants you need to address.</p><a href="#learn">Read the guide →</a></div></article>
+        <article class="product-card"><div class="product-art art-lab">⌬</div><div class="product-content"><span class="tag">MONITORING</span><h3>Digital testing meters</h3><p>Learn how meters work and why readings need careful interpretation.</p><a href="#learn">Read the guide →</a></div></article>
+      </div>
+      <p class="affiliate-note">Some future product links may be affiliate links. If you buy through them, we may earn a commission at no additional cost to you. Recommendations will be labelled clearly.</p>
+    </section>
+
+    <section class="newsletter">
+      <div class="section-wrap newsletter-inner"><div><div class="eyebrow">STAY INFORMED</div><h2>Better water knowledge<br><em>starts here.</em></h2><p>Explore reliable sources, practical explainers and water-quality research.</p></div><a class="btn btn-light" href="#learn">Explore water resources <span>→</span></a></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="section-wrap footer-inner"><a class="brand footer-brand" href="#"><span class="brand-mark">F<span>W</span></span><span class="brand-name">find<span>water</span>quality<small>GLOBAL WATER INTELLIGENCE</small></span></a><p>Making water-quality information easier to understand.</p><div class="footer-links"><a href="#overview">Home</a><a href="#learn">Resources</a><a href="#products">Products</a><a href="mailto:info@findwaterquality.org">Contact</a></div><small class="copyright">© <span id="year"></span> FindWaterQuality.org. Information is educational and not a substitute for accredited water testing or official public-health advice.</small></div></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
